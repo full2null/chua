@@ -1,0 +1,12 @@
+dx/dt = alpha * (y - f(x))
+dy/dt = x - y + z
+dz/dt = -beta * y
+
+f(x) = b pi (x - 2ac) / 2a (x >= 2ac)
+       -b sin(pi x / (2a) + d) (-2ac < x < 2ac)
+       b pi (x + 2ac) / 2a (x <= -2ac)
+
+n-scroll <=> n = c + 1
+
+d = pi (n is odd)
+    0 (n is even)

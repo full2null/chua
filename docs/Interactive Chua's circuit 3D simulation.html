@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<!-- saved from url=(0036)https://www.chuacircuits.com/sim.php -->
+<html style=""><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="description" content="Chua&#39;s circuit simulation showing the Double Scroll in 3D">
+
+<title>
+Interactive Chua's circuit 3D simulation
+</title>
+<link href="./Interactive Chua&#39;s circuit 3D simulation_files/css.css" rel="stylesheet" type="text/css">
+<script type="text/javascript" async="" src="./Interactive Chua&#39;s circuit 3D simulation_files/ga.js.다운로드"></script><script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-27965202-1']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+<style>
+.snavdiv a {
+border-left:1px solid #999;
+border-right:1px solid #999;
+font-size:18px;
+padding:0px 4px 0px 4px;
+margin:0px;
+font-family:sans-serif;
+}
+</style>
+</head>
+<body style="background-color:#666;background-image:none;font-family:sans;font-size:14px;">
+<div id="MAINDIV" style="width:980px;margin:0px auto;"><!--begin main div-->
+<div class="snavdiv" style="height:22px;background-color:#000;border:1px solid black;padding-top:1px;">
+	<a style="border:none;" href="http://www.chuacircuits.com/"><img src="./Interactive Chua&#39;s circuit 3D simulation_files/favicon.ico" style="float:left;display:block;height:22px;width:auto;margin-right:2px;margin-left:8px;border:none;"></a> 
+	<a style="border-left:2px solid #999;" href="http://www.chuacircuits.com/">home</a><a href="https://www.chuacircuits.com/diagram.php">diagram</a><a href="https://www.chuacircuits.com/howtobuild1.php">build</a><a href="https://www.chuacircuits.com/synchronization.php">synchronization</a><a href="https://www.chuacircuits.com/matlabsim.php">matlab</a><a href="https://www.chuacircuits.com/pix.php">pictures</a><a href="https://www.chuacircuits.com/vid.php">video</a><a href="https://www.chuacircuits.com/inductors.php">inductors</a><a href="https://www.chuacircuits.com/contact.php">contact</a><a style="border-right:2px solid #999;font-weight:bold;" href="https://www.chuacircuits.com/survey.php">CHUA'S SURVEY</a>
+</div>
+
+<div style="border-bottom:2px solid #333;padding:4px;margin-bottom:10px;text-align:center;font-family:courier;font-size:16px;">
+Chua's circuit simulator<br>
+<span style="font-size:12px;">This Chua's circuit simulation is calculated using Javascript and projected in HTML5.</span>
+</div>
+<script type="text/javascript" src="./Interactive Chua&#39;s circuit 3D simulation_files/canvas3DGraph.js.다운로드"></script>  
+ <script type="text/javascript">  
+   
+var animate;
+var ggg;
+//define initial values
+gData=new Array();
+gData[0]={x:0.7,y:0,z:0,t:0};//x:0.7,y:0,z:0
+var c1=15.6;//15.6
+var c2=1;//1
+var c3=28;//28
+var m0=-1.143;//-1.143
+var m1=-0.714;//0.714
+var step =0.012;//0.012
+
+     window.onload=function(){  
+               
+         //Initialise Graph  
+         var g = new canvasGraph('graph');
+	g.ctx3.fillText("2D VIEW:",10,16);//2d graph label
+	g.ctx3.strokeStyle="white";
+	g.ctx3.beginPath();//small grid lines on 2d graph
+	for(i=0;i<5;i++){
+	g.ctx3.moveTo(0,(i*20)+10);
+	g.ctx3.lineTo(4,(i*20)+10);
+	}
+	for(i=0;i<14;i++){
+	g.ctx3.moveTo((i*20)+10,100);
+	g.ctx3.lineTo((i*20)+10,96);
+	}
+	g.ctx3.stroke();
+	                    
+         //draw graph   
+	g.drawGraph(gData);
+	
+	//draw animation
+	 animate=setInterval(function(){gData=grapher(gData);g.drawGraph(gData);},50);//default:50 get new points, plot points
+        ggg=g;
+     }  
+
+
+//reset animation function
+rset=function(){
+animate=clearInterval(animate);
+ggg.ctx.clearRect(0,0,600,600);
+ggg.ctx2.clearRect(0,0,600,600);
+ggg.ctx3.clearRect(0,0,275,100);
+ggg.ctx4.clearRect(0,0,275,100);
+
+ggg.drawAxis();
+ggg.ctx3.fillText("2D VIEW:",10,16);
+ggg.ctx3.strokeStyle="white";
+ggg.ctx3.beginPath();//small grid lines on 2d graph
+for(i=0;i<5;i++){
+ggg.ctx3.moveTo(0,(i*20)+10);
+ggg.ctx3.lineTo(4,(i*20)+10);
+}
+for(i=0;i<14;i++){
+ggg.ctx3.moveTo((i*20)+10,100);
+ggg.ctx3.lineTo((i*20)+10,96);
+}
+ggg.ctx3.stroke();
+
+c1=parseFloat(document.valueform.c1.value);
+c2=parseFloat(document.valueform.c2.value);
+c3=parseFloat(document.valueform.c3.value);
+m0=parseFloat(document.valueform.m0.value);
+m1=parseFloat(document.valueform.m1.value);
+var xx=parseFloat(document.valueform.xvalue.value);
+var yy=parseFloat(document.valueform.yvalue.value);
+var zz=parseFloat(document.valueform.zvalue.value);
+gData[0]={x:xx,y:yy,z:zz,t:0};
+animate=setInterval(function(){gData=grapher(gData);ggg.drawGraph(gData);},50);
+}
+
+//the following chua equations and runge-katta solving were adapted from the java simulator at
+//http://minitorn.tlu.ee/~jaagup/uk/dynsys/ds2/chaos/Simulation/Chua/chuasimulate.html
+
+//----------------------chua equations
+
+ function p(x){
+   return m1*x+(m0-m1)/2*(Math.abs(x+1)-Math.abs(x-1));
+}
+ function f(x,y,z,t){ return( c1*(y-x-p(x)) ); }
+
+ function g(x,y,z,t){ return( c2*(x-y+z) ); }
+
+ function h(x,y,z,t){ return( -c3*y ); }
+
+//----------------runge-katta solving
+function rungekatta(){
+var t=gData[0].t;
+var x=gData[0].x;
+var y=gData[0].y;
+var z=gData[0].z;
+
+var tempt = t;
+var tempx = x;
+var tempy = y;
+var tempz = z;
+var k1x = step * f(tempx, tempy, tempz, tempt);
+var k1y = step * g(tempx, tempy, tempz, tempt);
+var k1z = step * h(tempx, tempy, tempz, tempt);
+
+tempt = t + step/4.0;
+tempx = x + k1x/4.0;
+tempy = y + k1y/4.0;
+tempz = z + k1z/4.0; 
+var k2x = step * f(tempx, tempy, tempz, tempt);
+var k2y = step * g(tempx, tempy, tempz, tempt);
+var k2z = step * h(tempx, tempy, tempz, tempt);
+
+tempt = t + (3.0/8.0)*step;
+tempx = x + (3.0/32.0)*k1x + (9.0/32.0)*k2x;
+tempy = y + (3.0/32.0)*k1y + (9.0/32.0)*k2y;
+tempz = z + (3.0/32.0)*k1z + (9.0/32.0)*k2z;
+var k3x = step * f(tempx, tempy, tempz, tempt);
+var k3y = step * g(tempx, tempy, tempz, tempt);
+var k3z = step * h(tempx, tempy, tempz, tempt);
+
+tempt = t + (12.0/13.0)*step;
+tempx = x + (1932.0/2197.0)*k1x - (7200.0/2197.0)*k2x+(7296.0/2197.0)*k3x;
+tempy = y + (1932.0/2197.0)*k1y - (7200.0/2197.0)*k2y+(7296.0/2197.0)*k3y;
+tempz = z + (1932.0/2197.0)*k1z - (7200.0/2197.0)*k2z+(7296.0/2197.0)*k3z;
+var k4x = step * f(tempx, tempy, tempz, tempt);
+var k4y = step * g(tempx, tempy, tempz, tempt);
+var k4z = step * h(tempx, tempy, tempz, tempt);
+
+tempt = t + step;
+tempx = x + (439.0/216.0)*k1x - 8.0*k2x + (3680.0/513.0)*k3x-(845.0/4104.0)*k4x;
+tempy = y + (439.0/216.0)*k1y - 8.0*k2y + (3680.0/513.0)*k3y-(845.0/4104.0)*k4y;
+tempz = z + (439.0/216.0)*k1z - 8.0*k2z + (3680.0/513.0)*k3z-(845.0/4104.0)*k4z;
+var k5x = step * f(tempx, tempy, tempz, tempt);
+var k5y = step * g(tempx, tempy, tempz, tempt);
+var k5z = step * h(tempx, tempy, tempz, tempt);
+
+tempt = t + step/2.0;
+tempx = x - (8.0/27.0)*k1x + 2.0*k2x - (3544.0/2565.0)*k3x+(1859.0/4104.0)*k4x-(11.0/40.0)*k5x;
+tempy = y - (8.0/27.0)*k1y + 2.0*k2y - (3544.0/2565.0)*k3y+(1859.0/4104.0)*k4y-(11.0/40.0)*k5y;
+tempz = z - (8.0/27.0)*k1z + 2.0*k2z - (3544.0/2565.0)*k3z+(1859.0/4104.0)*k4z-(11.0/40.0)*k5z;
+var k6x = step * f(tempx, tempy, tempz, tempt);
+var k6y = step * g(tempx, tempy, tempz, tempt);
+var k6z = step * h(tempx, tempy, tempz, tempt);
+
+var newpoints=new Array();
+//x
+newpoints[0]=( x + (16.0/135.0)*k1x + (6656.0/12825.0)*k3x+(28561.0/56430.0)*k4x-(9.0/50.0)*k5x+(2.0/55.0)*k6x);
+//y
+newpoints[1]=( y + (16.0/135.0)*k1y + (6656.0/12825.0)*k3y+ (28561.0/56430.0)*k4y-(9.0/50.0)*k5y+ (2.0/55.0)*k6y);
+//z 
+newpoints[2]=( z + (16.0/135.0)*k1z + (6656.0/12825.0)*k3z+ (28561.0/56430.0)*k4z-(9.0/50.0)*k5z+(2.0/55.0)*k6z);
+return newpoints;
+}
+//--------------------------------graph points
+
+function grapher(gData){
+pointarray=new Array();
+var depth=100;
+var newpoints=rungekatta();
+var ecks=newpoints[0];
+
+var wai=newpoints[1];
+
+var see=newpoints[2];
+
+var tee=gData[0].t+step;
+
+ 
+pointarray[0]={x:ecks,y:wai,z:see,t:tee};
+pointarray[1]=gData[0];
+
+document.getElementById('xyz').innerHTML="<span style='color:#008B00;'><b>X=</b>"+pointarray[0].x.toFixed(4)+"</span><br><b>Y=</b>"+pointarray[0].y.toFixed(4)+"<br><span style='color:blue;'><b>Z=</b>"+pointarray[0].z.toFixed(4)+"</span><br><span style='color:#333;'><b>T=</b>"+pointarray[0].t.toFixed(4)+"</span>";
+return pointarray;
+}
+
+</script>  
+
+  <div id="g-holder" style="width:900px;margin:0px auto;">  
+
+<div id="infoholder" style="display:inline-block;float:right;padding-top:8px;">
+
+
+<div id="xyz" style="width:80px;overflow:hidden;border:4px solid #333;padding:10px;background-color:#999;display:inline-block;margin:0px 0px;"><span style="color:#008B00;"><b>X=</b>-1.7537</span><br><b>Y=</b>-0.0094<br><span style="color:blue;"><b>Z=</b>2.3995</span><br><span style="color:#333;"><b>T=</b>14.5080</span></div>
+<canvas id="xyztime" width="170" height="100" style=""><img src="./Interactive Chua&#39;s circuit 3D simulation_files/canvas_xytime.png"></canvas>
+
+	<div style="display:block;border:4px solid #333;margin-top:5px;background-color:#999;height:100px;width:275px;">
+		<canvas id="twod" width="275px" height="100px" style=""><img src="./Interactive Chua&#39;s circuit 3D simulation_files/canvas_xy_double_scroll.png"></canvas>
+	</div>
+
+	<div style="display:block;border:4px solid #333;margin:5px 0px 0px 0px;background-color:#999;width:275;padding:8px;">
+	<form name="valueform" method="post">
+	<b>Initial:</b> X: <input style="text" size="2" value="0.7" name="xvalue"> Y: <input style="text" size="2" value="0" name="yvalue"> Z: <input style="text" size="2" value="0" name="zvalue"> <br>
+	Default&nbsp;X: 0.7&nbsp;&nbsp;&nbsp;&nbsp;Y: 0&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Z: 0<br>
+	<b>C<sub>1</sub>:&nbsp;</b> <input style="text" size="5" value="15.6" name="c1"> Default: 15.6<br>
+	<b>C<sub>2</sub>:&nbsp;</b> <input style="text" size="5" value="1" name="c2"> Default: 1<br>
+	<b>C<sub>3</sub>:&nbsp;</b> <input style="text" size="5" value="28" name="c3"> Default: 28<br>
+	<b>M<sub>0</sub>:</b> <input style="text" size="5" value="-1.143" name="m0"> Default: -1.143<br>
+	<b>M<sub>1</sub>:</b> <input style="text" size="5" value="-0.714" name="m1"> Default: -0.714<br>
+	<input type="button" value="reset" onclick="rset();" style="margin-top:8px;margin-left:200px;">
+	</form>
+	</div>
+
+	<div style="font-size:12px;display:block;border:4px solid #333;margin-top:5px;background-color:#999;width:275px;height:100px;padding-left:8px;padding-bottom:16px;">
+	<pre><b>Chua circuit equations:</b>
+   dx/dt = c<sub>1</sub>*(y-x-f(x)) 
+   dy/dt = c<sub>2</sub>*(x-y+z)
+   dz/dt = -c<sub>3</sub>*y
+   f(x) = m<sub>1</sub>*x+(m<sub>0</sub>-m<sub>1</sub>)/2*(|x+1|-|x-1|)	
+	</pre>				
+	</div>
+</div>
+  <div id="canvasDiv" style="position:relative;">  
+  <canvas id="graph" width="600" height="600" style="z-index: 1;position:absolute;" title="Chua&#39;s circuit 3D simulator"><img src="./Interactive Chua&#39;s circuit 3D simulation_files/canvas_3d_double_scroll.png" style="z-index: 1;position:absolute;"></canvas>
+  <canvas id="inv" width="600" height="600" style="z-index: 2;position:absolute;"><div style="color:red;font-weight:bold;font-size:22px;z-index: 2;position:absolute;">This simulation requires HTML5 to function.<br>  Your browser does not appear to support this.<br>Please upgrade to Firefox or a similar browser</div></canvas> 
+ 
+  <div id="gInfo"><div id="y-label">Y</div><div id="x-label">Z</div><div id="z-label">X</div><div id="t-001" class="gText" style="top: 350px; left: 220px;"></div><div id="t-002" class="gText" style="top: 54px; left: 210px;"></div><div id="t-003" class="gText" style="top: 365px; left: 530px;"></div><div id="t-004" class="gText" style="top: 580px; left: 20px;"></div></div>   
+  </div>   
+   </div>    
+<center><div style="text-align:center;border-top:2px dotted #ccc;border-bottom:2px dotted #ccc;padding:5px;font-size:16px;display:inline-block;">We also have code and a 3D animation from a <a href="https://www.chuacircuits.com/matlabsim.php" class="nodec" style="color: rgb(0, 0, 128); font-weight: bold;" onmouseover="this.style.borderBottom=&#39;4px solid #00008B&#39;;" onmouseout="this.style.borderBottom=&#39;&#39;;"> Matlab simulation of Chua's circuit</a></div></center>
+<div id="FOOTER" style="border-top:2px solid #333;margin-top:10px;color:black;padding:8px;text-align:center;">
+All Rights Reserved © <br>
+<b>Warning</b>:  Use of undefined constant Y - assumed 'Y' (this will throw an Error in a future version of PHP) in <b>/hermes/walnacweb06/walnacweb06af/b2212/moo.englishttrcom/chua/sim.php</b> on line <b>267</b><br>
+2025 V. Siderskiy<br>
+<span style="font-size:10px;"><a href="http://www.chuacircuits.com/">www.chuacircuits.com</a><br>
+<span style="font-size:10px;">site design by R. Kroon</span>
+</span></div>
+</div><!--End main div-->
+
+
+</body></html>

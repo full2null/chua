@@ -1,0 +1,16 @@
+[project]
+name = "chua"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "matplotlib>=3.10.7",
+    "nolitsa",
+    "numba>=0.63.1",
+    "numpy>=2.3.5",
+    "scipy>=1.16.3",
+]
+
+[tool.uv.sources]
+nolitsa = { git = "https://github.com/manu-mannattil/nolitsa.git" }
